@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Recipe</title>
+</head>
+<body>
+    <h1>Edit Recipe</h1>
+    <form method="POST">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" value="{{ recipe.name }}"><br>
+        <label for="url">URL:</label><br>
+        <input type="text" id="url" name="url" value="{{ recipe.url }}"><br>
+        <label for="instructions">Instructions:</label><br>
+        <textarea id="instructions" name="instructions">{{ recipe.instructions }}</textarea><br>
+        <h3>Ingredients</h3>
+        <div id="ingredients">
+            {% for ingredient in ingredients %}
+            <div class="ingredient">
+                <label for="ingredient_name">Name:</label>
+                <input type="text" name="ingredient_name[]" value="{{ ingredient.name }}">
+                <label for="quantity">Quantity:</label>
+                <input type="text" name="quantity[]" value="{{ ingredient.quantity }}">
+                <label for="preparation_notes">Preparation Notes:</label>
+                <input type="text" name="preparation_notes[]" value="{{ ingredient.preparation_notes }}">
+            </div>
+            {% endfor %}
+        </div>
+        <button type="button" onclick="addIngredient()">Add Ingredient</button><br><br>
+        <input type="submit" value="Submit">
+    </form>
+    <script>
+        function addIngredient() {
+            var ingredientsDiv = document.getElementById('ingredients');
+            var newIngredient = document.createElement('div');
+            newIngredient.className = 'ingredient';
+            newIngredient.innerHTML = `
+                <label for="ingredient_name">Name:</label>
+                <input type="text" name="ingredient_name[]">
+                <label for="quantity">Quantity:</label>
+                <input type="text" name="quantity[]">
+                <label for="preparation_notes">Preparation Notes:</label>
+                <input type="text" name="preparation_notes[]">
+            `;
+            ingredientsDiv.appendChild(newIngredient);
+        }
+    </script>
+</body>
+</html>
