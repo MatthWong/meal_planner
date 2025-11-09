@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe Library</title>
+</head>
+<body>
+    <h1>Recipe Library</h1>
+    <a href="/add">Add Recipe Manually</a> | <a href="/scrape">Add Recipe from URL</a>
+    <ul>
+        {% for recipe in recipes %}
+            <li>
+                <a href="/recipe/{{ recipe.id }}">{{ recipe.name }}</a>
+                <a href="/edit/{{ recipe.id }}">Edit</a>
+                <a href="/delete/{{ recipe.id }}">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
