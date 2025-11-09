@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ recipe.name }}</title>
+</head>
+<body>
+    <h1>{{ recipe.name }}</h1>
+    {% if recipe.url %}
+        <p><a href="{{ recipe.url }}" target="_blank">Original Recipe</a></p>
+    {% endif %}
+    <h3>Instructions</h3>
+    <p>{{ recipe.instructions | replace('\n', '<br>') | safe }}</p>
+    <h3>Ingredients</h3>
+    <ul>
+        {% for ingredient in ingredients %}
+            <li>{{ ingredient.quantity }} {{ ingredient.name }}</li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('index') }}">Back to Library</a>
+</body>
+</html>
